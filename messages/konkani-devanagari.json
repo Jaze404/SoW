@@ -1,0 +1,106 @@
+{
+  "navigation": {
+    "home": "घर",
+    "artists": "कलाकार",
+    "events": "कार्यक्रम",
+    "about": "आमचे बारे",
+    "contact": "संगत",
+    "login": "भर",
+    "register": "जोड",
+    "language": "भाषा"
+  },
+  "hero": {
+    "title": "कोंकणी कलाकार",
+    "subtitle": "कोंकणी कलाकारांक आणि amazing cultural events संगत जोड आणि आमचे community मधे discover करा",
+    "cta": {
+      "explore": "कलाकार Explore करा",
+      "watch": "Events Watch करा",
+      "join": "कलाकार म्हणून जोड",
+      "register": "Events साठी Register करा"
+    }
+  },
+  "stats": {
+    "artists": "Talented कलाकार",
+    "events": "कार्यक्रम Hosted",
+    "members": "Community Members",
+    "cities": "Cities Covered"
+  },
+  "artists": {
+    "title": "Talented कलाकार Discover करा",
+    "subtitle": "आमचे events, celebrations, आणि cultural gatherings साठी skilled कोंकणी कलाकारांक संगत जोड",
+    "search": "कलाकार, specialties, आणि locations search करा...",
+    "filters": "Filters",
+    "specialty": "Specialty",
+    "location": "Location",
+    "price": "Price",
+    "rating": "Rating",
+    "viewProfile": "Profile View करा",
+    "noResults": "कलाकार मिळाले नाही",
+    "tryAdjusting": "तुमचे search criteria आणि filters adjust करा"
+  },
+  "events": {
+    "title": "Upcoming Cultural कार्यक्रम",
+    "subtitle": "आमचे vibrant community मधे ये आणि exciting कोंकणी cultural gatherings आणि celebrations मधे participate करा",
+    "search": "Events, locations, आणि categories search करा...",
+    "filters": "Filters",
+    "category": "Category",
+    "location": "Location",
+    "price": "Price",
+    "date": "Date",
+    "learnMore": "आधी Learn करा",
+    "noResults": "Events मिळाले नाही",
+    "tryAdjusting": "तुमचे search criteria आणि filters adjust करा"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "काही चुक झाली",
+    "success": "Success!",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "back": "माग",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "view": "View",
+    "share": "Share",
+    "like": "Like",
+    "follow": "Follow",
+    "unfollow": "Unfollow",
+    "book": "Book",
+    "contact": "संगत",
+    "message": "Message",
+    "call": "Call",
+    "email": "Email",
+    "website": "Website",
+    "rating": "Rating",
+    "reviews": "Reviews",
+    "price": "Price",
+    "location": "Location",
+    "date": "Date",
+    "time": "Time",
+    "category": "Category",
+    "status": "Status",
+    "verified": "Verified",
+    "featured": "Featured",
+    "popular": "Popular",
+    "new": "New",
+    "trending": "Trending"
+  },
+  "footer": {
+    "description": "आमचे rich cultural heritage celebrate करण्य साठी कोंकणी कलाकारांक event organizers संगत जोड",
+    "quickLinks": "Quick Links",
+    "community": "Community",
+    "support": "Support",
+    "legal": "Legal",
+    "followUs": "आमका Follow करा",
+    "newsletter": "Newsletter",
+    "subscribe": "Subscribe",
+    "copyright": "© 2024 कोंकणी Platform. All rights reserved."
+  }
+}
+

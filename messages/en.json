@@ -1,0 +1,106 @@
+{
+  "navigation": {
+    "home": "Home",
+    "artists": "Artists",
+    "events": "Events",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Sign In",
+    "register": "Join Us",
+    "language": "Language"
+  },
+  "hero": {
+    "title": "Konkani Artists",
+    "subtitle": "Connect with talented Konkani artists and discover amazing cultural events in your community",
+    "cta": {
+      "explore": "Explore Artists",
+      "watch": "Watch Events",
+      "join": "Join as Artist",
+      "register": "Register for Events"
+    }
+  },
+  "stats": {
+    "artists": "Talented Artists",
+    "events": "Events Hosted",
+    "members": "Community Members",
+    "cities": "Cities Covered"
+  },
+  "artists": {
+    "title": "Discover Talented Artists",
+    "subtitle": "Connect with skilled Konkani artists for your events, celebrations, and cultural gatherings",
+    "search": "Search artists, specialties, or locations...",
+    "filters": "Filters",
+    "specialty": "Specialty",
+    "location": "Location",
+    "price": "Price",
+    "rating": "Rating",
+    "viewProfile": "View Profile",
+    "noResults": "No artists found",
+    "tryAdjusting": "Try adjusting your search criteria or filters"
+  },
+  "events": {
+    "title": "Upcoming Cultural Events",
+    "subtitle": "Join our vibrant community at these exciting Konkani cultural gatherings and celebrations",
+    "search": "Search events, locations, or categories...",
+    "filters": "Filters",
+    "category": "Category",
+    "location": "Location",
+    "price": "Price",
+    "date": "Date",
+    "learnMore": "Learn More",
+    "noResults": "No events found",
+    "tryAdjusting": "Try adjusting your search criteria or filters"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "success": "Success!",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "view": "View",
+    "share": "Share",
+    "like": "Like",
+    "follow": "Follow",
+    "unfollow": "Unfollow",
+    "book": "Book",
+    "contact": "Contact",
+    "message": "Message",
+    "call": "Call",
+    "email": "Email",
+    "website": "Website",
+    "rating": "Rating",
+    "reviews": "Reviews",
+    "price": "Price",
+    "location": "Location",
+    "date": "Date",
+    "time": "Time",
+    "category": "Category",
+    "status": "Status",
+    "verified": "Verified",
+    "featured": "Featured",
+    "popular": "Popular",
+    "new": "New",
+    "trending": "Trending"
+  },
+  "footer": {
+    "description": "Connecting Konkani artists with event organizers to celebrate our rich cultural heritage",
+    "quickLinks": "Quick Links",
+    "community": "Community",
+    "support": "Support",
+    "legal": "Legal",
+    "followUs": "Follow Us",
+    "newsletter": "Newsletter",
+    "subscribe": "Subscribe",
+    "copyright": "© 2024 Konkani Platform. All rights reserved."
+  }
+}
+

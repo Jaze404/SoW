@@ -1,0 +1,106 @@
+{
+  "navigation": {
+    "home": "Ghar",
+    "artists": "Kalakar",
+    "events": "Karyakram",
+    "about": "Amche Bare",
+    "contact": "Sangat",
+    "login": "Bhar",
+    "register": "Jod",
+    "language": "Bhas"
+  },
+  "hero": {
+    "title": "Konkani Kalakar",
+    "subtitle": "Konkani kalakarank ani amazing cultural events sangat jod ani amche community madhe discover kara",
+    "cta": {
+      "explore": "Kalakar Explore Kara",
+      "watch": "Events Watch Kara",
+      "join": "Kalakar Mhanun Jod",
+      "register": "Events Sathi Register Kara"
+    }
+  },
+  "stats": {
+    "artists": "Talented Kalakar",
+    "events": "Karyakram Hosted",
+    "members": "Community Members",
+    "cities": "Cities Covered"
+  },
+  "artists": {
+    "title": "Talented Kalakar Discover Kara",
+    "subtitle": "Amche events, celebrations, ani cultural gatherings sathi skilled Konkani kalakarank sangat jod",
+    "search": "Kalakar, specialties, ani locations search kara...",
+    "filters": "Filters",
+    "specialty": "Specialty",
+    "location": "Location",
+    "price": "Price",
+    "rating": "Rating",
+    "viewProfile": "Profile View Kara",
+    "noResults": "Kalakar milale nahi",
+    "tryAdjusting": "Tumche search criteria ani filters adjust kara"
+  },
+  "events": {
+    "title": "Upcoming Cultural Karyakram",
+    "subtitle": "Amche vibrant community madhe ye ani exciting Konkani cultural gatherings ani celebrations madhe participate kara",
+    "search": "Events, locations, ani categories search kara...",
+    "filters": "Filters",
+    "category": "Category",
+    "location": "Location",
+    "price": "Price",
+    "date": "Date",
+    "learnMore": "Adhi Learn Kara",
+    "noResults": "Events milale nahi",
+    "tryAdjusting": "Tumche search criteria ani filters adjust kara"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Kahi chuk zali",
+    "success": "Success!",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "back": "Mag",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "view": "View",
+    "share": "Share",
+    "like": "Like",
+    "follow": "Follow",
+    "unfollow": "Unfollow",
+    "book": "Book",
+    "contact": "Sangat",
+    "message": "Message",
+    "call": "Call",
+    "email": "Email",
+    "website": "Website",
+    "rating": "Rating",
+    "reviews": "Reviews",
+    "price": "Price",
+    "location": "Location",
+    "date": "Date",
+    "time": "Time",
+    "category": "Category",
+    "status": "Status",
+    "verified": "Verified",
+    "featured": "Featured",
+    "popular": "Popular",
+    "new": "New",
+    "trending": "Trending"
+  },
+  "footer": {
+    "description": "Amche rich cultural heritage celebrate karny sathi Konkani kalakarank event organizers sangat jod",
+    "quickLinks": "Quick Links",
+    "community": "Community",
+    "support": "Support",
+    "legal": "Legal",
+    "followUs": "Amka Follow Kara",
+    "newsletter": "Newsletter",
+    "subscribe": "Subscribe",
+    "copyright": "© 2024 Konkani Platform. All rights reserved."
+  }
+}
+
