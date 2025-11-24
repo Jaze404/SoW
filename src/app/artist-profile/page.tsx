@@ -508,3 +508,13 @@ export default function ArtistProfilePage() {
 
 
 
+
+
+
+
+
+
+
+
+
+

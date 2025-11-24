@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, Users, Clock, ArrowRight } from 'lucide-react';
+import { Calendar, MapPin, Users, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 interface TiltedCardProps {
@@ -21,6 +21,14 @@ interface TiltedCardProps {
 }
 
 export default function TiltedCard({ event, className = '' }: TiltedCardProps) {
+  // Determine background gradient based on event id or category
+  const getBackgroundGradient = () => {
+    if (event.id === 1) {
+      return 'bg-gradient-to-b from-purple-900 via-purple-800 to-pink-900';
+    }
+    return 'bg-gradient-to-b from-gray-800 to-black';
+  };
+
   return (
     <Link href={`/events/${event.id}`}>
       <motion.div
@@ -34,108 +42,76 @@ export default function TiltedCard({ event, className = '' }: TiltedCardProps) {
         }}
         className={`group relative w-full h-full cursor-pointer ${className}`}
       >
-      <div className="relative w-full h-full transform-style-preserve-3d transition-transform duration-300 group-hover:rotate-y-5">
         {/* Main Card */}
-        <div className="relative bg-white/10 backdrop-blur-sm border border-white/20 rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-500">
-          {/* Background Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 via-pink-500/20 to-yellow-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          
-          {/* Card Header */}
-          <div className="relative p-6 pb-4">
+        <div className={`relative ${getBackgroundGradient()} rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 h-full`}>
+          {/* Card Content */}
+          <div className="relative p-6 flex flex-col h-full min-h-[500px]">
             {/* Category Badge */}
             {event.category && (
-              <div className="inline-flex items-center px-3 py-1 bg-orange-500/20 border border-orange-400/30 rounded-full mb-4">
-                <span className="text-orange-300 text-xs font-semibold">{event.category}</span>
+              <div className="inline-flex items-center px-3 py-1.5 bg-amber-700 rounded-md mb-5 w-fit">
+                <span className="text-white text-xs font-semibold uppercase tracking-wide">{event.category}</span>
               </div>
             )}
             
             {/* Event Title */}
-            <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-orange-200 transition-colors leading-tight font-kelly-heading">
+            <h3 className={`text-2xl font-bold mb-4 leading-tight ${event.id === 1 ? 'text-yellow-50' : 'text-white'}`}>
               {event.title}
             </h3>
             
             {/* Event Description */}
             {event.description && (
-              <p className="text-white/80 text-sm leading-relaxed mb-4 font-kelly-default">
+              <p className="text-gray-300 text-sm leading-relaxed mb-6 min-h-[3.5rem]">
                 {event.description}
               </p>
             )}
-          </div>
           
-          {/* Card Content */}
-          <div className="relative px-6 pb-4">
             {/* Event Details */}
-            <div className="space-y-3 mb-6">
+            <div className="space-y-3.5 mb-6">
               {/* Date */}
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-orange-500/20 rounded-xl flex items-center justify-center">
-                  <Calendar className="w-5 h-5 text-orange-400" />
-                </div>
-                <div>
-                  <p className="text-white/60 text-xs font-kelly-default">Date</p>
-                  <p className="text-white font-semibold text-sm font-kelly-default">{event.date}</p>
-                </div>
+                <Calendar className="w-5 h-5 text-orange-500 flex-shrink-0" />
+                <span className="text-white text-sm">{event.date}</span>
               </div>
               
               {/* Location */}
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-pink-500/20 rounded-xl flex items-center justify-center">
-                  <MapPin className="w-5 h-5 text-pink-400" />
-                </div>
-                <div>
-                  <p className="text-white/60 text-xs font-kelly-default">Location</p>
-                  <p className="text-white font-semibold text-sm font-kelly-default">{event.location}</p>
-                </div>
+                <MapPin className="w-5 h-5 text-orange-500 flex-shrink-0" />
+                <span className="text-white text-sm">{event.location}</span>
               </div>
               
               {/* Attendees */}
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-yellow-500/20 rounded-xl flex items-center justify-center">
-                  <Users className="w-5 h-5 text-yellow-400" />
-                </div>
-                <div>
-                  <p className="text-white/60 text-xs font-kelly-default">Attendees</p>
-                  <p className="text-white font-semibold text-sm font-kelly-default">{event.attendees} people</p>
-                </div>
+                <Users className="w-5 h-5 text-orange-500 flex-shrink-0" />
+                <span className="text-white text-sm">{event.attendees} people</span>
               </div>
             </div>
             
             {/* Price and Status */}
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center justify-between mb-6 mt-auto">
               {event.price && (
-                <div className="text-right">
-                  <p className="text-white/60 text-xs font-kelly-default">Starting from</p>
-                  <p className="text-white font-bold text-lg font-kelly-heading">{event.price}</p>
+                <div>
+                  <p className="text-gray-400 text-xs mb-1">Starting from</p>
+                  <p className="text-white font-bold text-xl">{event.price}</p>
                 </div>
               )}
               
               {event.status && (
-                <div className="px-3 py-1 bg-green-500/20 border border-green-400/30 rounded-full">
-                  <span className="text-green-300 text-xs font-semibold font-kelly-default">{event.status}</span>
+                <div className="px-3 py-1.5 bg-green-600 rounded-md">
+                  <span className="text-white text-xs font-semibold">{event.status}</span>
                 </div>
               )}
             </div>
             
             {/* CTA Button */}
             <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full flex items-center justify-center space-x-2 px-6 py-4 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-xl hover:from-orange-600 hover:to-pink-600 transition-all duration-300 font-semibold shadow-lg hover:shadow-xl group font-kelly-nav"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="w-full flex items-center justify-center space-x-2 px-6 py-3.5 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-xl hover:from-orange-600 hover:to-pink-600 transition-all duration-300 font-semibold shadow-lg group"
             >
               <span>Learn More</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </motion.button>
           </div>
-          
-          {/* Hover Effect Border */}
-          <div className="absolute inset-0 rounded-3xl border-2 border-transparent group-hover:border-orange-400/30 transition-colors duration-500 pointer-events-none" />
-          
-          {/* Tilt Effect Shadow */}
-          <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-        </div>
-        
-        {/* Tilted Shadow Effect */}
-        <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-orange-500/10 via-pink-500/10 to-yellow-500/10 transform rotate-x-5 rotate-y-5 translate-z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 pointer-events-none" />
       </div>
     </motion.div>
     </Link>

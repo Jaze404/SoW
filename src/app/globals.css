@@ -316,3 +316,107 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* 3D Flip Card Effects */
+.perspective-1000 {
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+/* Swiper Custom Styles */
+.fresh-content-swiper .swiper-slide {
+  height: auto;
+}
+
+.fresh-content-swiper .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+}
+
+.fresh-content-swiper .swiper-pagination-bullet-active {
+  background: white;
+}
+
+.fresh-content-swiper .swiper-button-next,
+.fresh-content-swiper .swiper-button-prev {
+  color: white;
+}
+
+/* Scrolling Locations Animation */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
+}
+
+.animate-scroll-right {
+  animation: scroll-right 30s linear infinite;
+}
+
+.animate-scroll-left:hover,
+.animate-scroll-right:hover {
+  animation-play-state: paused;
+}
+
+/* Scrolling Portrait Cards Animation */
+@keyframes scroll-portraits-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-portraits-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-portraits-left {
+  animation: scroll-portraits-left 40s linear infinite;
+}
+
+.animate-scroll-portraits-right {
+  animation: scroll-portraits-right 40s linear infinite;
+}
+
+.animate-scroll-portraits-left:hover,
+.animate-scroll-portraits-right:hover {
+  animation-play-state: paused;
+}

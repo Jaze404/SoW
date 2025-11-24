@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import Header from './Header';
+import SimpleHeader from './SimpleHeader';
 import AuthHeader from './AuthHeader';
 
 const ConditionalHeader = () => {
@@ -17,7 +17,7 @@ const ConditionalHeader = () => {
   
   // Use regular Header for all other pages
   console.log('Using regular Header for:', pathname);
-  return <Header />;
+  return <SimpleHeader />;
 };
 
 export default ConditionalHeader;

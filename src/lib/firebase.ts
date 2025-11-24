@@ -7,13 +7,13 @@ import { getAnalytics } from "firebase/analytics";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyBT-RODEQf3tUtn-MVeb56JkMadyamfQYs",
-  authDomain: "konkani-88ef2.firebaseapp.com",
-  projectId: "konkani-88ef2",
-  storageBucket: "konkani-88ef2.firebasestorage.app",
-  messagingSenderId: "37353493283",
-  appId: "1:37353493283:web:0502e1343d76fd82a03296",
-  measurementId: "G-BFBNCF5NHT"
+  apiKey: "AIzaSyD0HLicAQuYGqNPmMkmq4RXtXo4JgaNLpI",
+  authDomain: "sow-konkani.firebaseapp.com",
+  projectId: "sow-konkani",
+  storageBucket: "sow-konkani.firebasestorage.app",
+  messagingSenderId: "639183097398",
+  appId: "1:639183097398:web:082ef5937fc075cdea1297",
+  measurementId: "G-GQ92V6RTNT"
 };
 
 // Initialize Firebase

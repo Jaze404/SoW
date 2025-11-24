@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
-  Search, 
   Calendar, 
   MapPin, 
   Users, 
@@ -12,6 +11,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import ReportButton from '@/components/ReportButton';
+import SearchBar from '@/components/SearchBar';
 
 interface Event {
   id: number;
@@ -235,20 +235,15 @@ export default function EventsPage() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mb-8"
         >
+          <div className="mb-6">
+            <SearchBar 
+              placeholder="Search events, locations, or categories..." 
+              onSearch={(query) => setSearchTerm(query)}
+              defaultQuery={searchTerm}
+            />
+          </div>
           <div className="bg-white rounded-2xl shadow-konkani p-6">
             <div className="flex flex-col lg:flex-row gap-4">
-              {/* Search */}
-              <div className="flex-1 relative">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-400 w-5 h-5" />
-                <input
-                  type="text"
-                  placeholder="Search events, locations, or categories..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-konkani-coral-500 focus:border-transparent"
-                />
-              </div>
-
               {/* Filter Toggle */}
               <button
                 onClick={() => setShowFilters(!showFilters)}

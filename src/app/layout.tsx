@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Poppins, Noto_Serif, Roboto, Raleway } from "next/font/google";
 import "./globals.css";
-import SimpleHeader from "@/components/SimpleHeader";
-import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
+import LayoutWrapper from "@/components/LayoutWrapper";
 
 // Kelly font stack - Primary fonts
 const roboto = Roboto({
@@ -51,20 +51,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${roboto.variable} ${raleway.variable} ${poppins.variable} ${notoSerif.variable} bg-duotone-neutral-50`}>
-      <body className="font-sans antialiased bg-duotone-neutral-50 text-duotone-neutral-900" suppressHydrationWarning={true}>
+      <body className="font-sans antialiased bg-duotone-neutral-50 dark:bg-black text-duotone-neutral-900 dark:text-gray-100" suppressHydrationWarning={true}>
+        <ThemeProvider>
         <LanguageProvider>
-          <SimpleHeader />
-          <main className="min-h-screen pt-16 lg:pt-20 relative">
-            {/* Modern Duotone Background pattern */}
-            <div className="fixed inset-0 -z-10">
-              <div className="absolute inset-0 gradient-hero" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.08),transparent_50%)]" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(168,85,247,0.05),transparent_50%)]" />
-            </div>
+            <LayoutWrapper>
             {children}
-          </main>
-          <Footer />
+            </LayoutWrapper>
         </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -2,24 +2,15 @@
 
 import { useState, useEffect } from 'react';
 import { 
-  Search, 
   Filter, 
   MapPin, 
   Star, 
-  Music, 
   Users, 
-  Calendar,
-  Phone,
-  Mail,
-  Globe,
   Heart,
-  Share2,
-  Award,
-  Clock,
-  Play,
-  Image as ImageIcon
+  Share2
 } from 'lucide-react';
 import Link from 'next/link';
+import SearchBar from '@/components/SearchBar';
 
 interface Artist {
   id: string;
@@ -299,19 +290,16 @@ export default function ArtistsPage() {
           </div>
 
           {/* Search and Filters */}
+          <div className="max-w-4xl mx-auto mb-8">
+            <SearchBar 
+              placeholder="Search artists, specialties, or locations..." 
+              onSearch={(query) => setSearchTerm(query)}
+              defaultQuery={searchTerm}
+            />
+          </div>
           <div className="max-w-4xl mx-auto">
             <div className="bg-white rounded-2xl p-6 shadow-lg">
               <div className="flex flex-col md:flex-row gap-4 mb-4">
-                <div className="flex-1 relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-                  <input
-                    type="text"
-                    placeholder="Search artists, specialties, or locations..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-konkani-coral-500 focus:border-transparent"
-                  />
-                </div>
                 <button
                   onClick={() => setShowFilters(!showFilters)}
                   className="flex items-center justify-center px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"

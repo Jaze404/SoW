@@ -1,0 +1,20 @@
+HTTrack3.49-2+htsswf+htsjava launched on Tue, 18 Nov 2025 20:32:23 at https://www.lifeatspotify.com/ +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qwC2%Ps2u1%s%uN0%I0p3DaK0H0%kf2A25000%f#f -F "Mozilla/4.5 (compatible; HTTrack 3.0x; Windows 98)" -%F "<!-- Mirrored from %s%s by HTTrack Website Copier/3.x [XR&CO'2014], %s -->" -%l "en, *" https://www.lifeatspotify.com/ -O1 "C:\My Web Sites\spotify" +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+20:41:08	Error: 	"Not Found" (404) at link https://www.lifeatspotify.com/images/1320x757/Perks_1-c-2640.jxxpg (from https://www.lifeatspotify.com/being-here)
+20:41:08	Error: 	"Not Found" (404) at link https://www.lifeatspotify.com/images/413x580/People_2-c.jpg (from https://www.lifeatspotify.com/being-here)
+20:41:17	Error: 	"Not Found" (404) at link https://www.lifeatspotify.com/images/413x580/Students_6-b.jpg (from https://www.lifeatspotify.com/students)
+20:41:28	Error: 	"Not Found" (404) at link https://www.lifeatspotify.com/images/413x580/People_2-b.jpg (from https://www.lifeatspotify.com/jobs/senior-backend-engineer-data-platform)
+20:41:28	Error: 	"Not Found" (404) at link https://www.lifeatspotify.com/images/413x580/Mission_2-c.jpg (from https://www.lifeatspotify.com/being-here/the-band-manifesto)
+20:41:33	Error: 	"Not Found" (404) at link https://www.lifeatspotify.com/images/413x580/Category_2-b.jpg (from https://www.lifeatspotify.com/job-categories)
+20:41:34	Warning: 	Permanent Redirect for https://www.lifeatspotify.com/locations/
+20:41:34	Warning: 	File has moved from https://www.lifeatspotify.com/locations/ to /locations
+20:41:34	Error: 	"Not Found" (404) at link https://www.lifeatspotify.com/images/413x580/WFA_2-b.jpg (from https://www.lifeatspotify.com/being-here/work-from-anywhere)
+
+HTTrack Website Copier/3.49-2 mirror complete in 9 minutes 11 seconds : 458 links scanned, 449 files written (77897435 bytes overall) [72689688 bytes received at 131923 bytes/sec], 7055563 bytes transferred using HTTP compression in 164 files, ratio 20%
+(7 errors, 2 warnings, 0 messages)
