@@ -50,7 +50,7 @@ export default function OrganizerProfilePage() {
     phone: '+91 98765 43211',
     location: 'Goa, India',
     bio: 'Dedicated to promoting Konkani culture through organizing memorable cultural events and festivals.',
-    profileImage: '/api/placeholder/200/200',
+    profileImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face',
     stats: {
       eventsOrganized: 45,
       upcomingEvents: 8,

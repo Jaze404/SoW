@@ -9,6 +9,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      maxWidth: {
+        container: "1280px",
+      },
       colors: {
         // CSS Variables
         background: 'var(--background)',
@@ -242,6 +245,8 @@ const config: Config = {
         'slide-down': 'slideDown 0.5s ease-out',
         'scale-in': 'scaleIn 0.3s ease-out',
         'glow': 'glow 2s ease-in-out infinite alternate',
+        marquee: 'marquee var(--duration) linear infinite',
+        'marquee-infinite': 'marqueeInfinite var(--duration) linear infinite',
       },
       keyframes: {
         fadeIn: {
@@ -263,6 +268,14 @@ const config: Config = {
         glow: {
           '0%': { boxShadow: '0 0 5px rgba(240, 124, 63, 0.5)' },
           '100%': { boxShadow: '0 0 20px rgba(240, 124, 63, 0.8)' },
+        },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(calc(-100% - var(--gap)))' },
+        },
+        marqueeInfinite: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
       },
       boxShadow: {

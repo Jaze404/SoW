@@ -53,7 +53,7 @@ export default function ViewerProfilePage() {
     phone: '+91 98765 43212',
     location: 'Bangalore, Karnataka',
     bio: 'Passionate about Konkani culture. Love attending cultural events and supporting local artists.',
-    profileImage: '/api/placeholder/200/200',
+    profileImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face',
     stats: {
       eventsAttended: 12,
       eventsSaved: 8,
@@ -61,8 +61,8 @@ export default function ViewerProfilePage() {
       reviewsWritten: 9
     },
     savedEvents: [
-      { id: '1', title: 'Konkani Cultural Festival', date: '2024-03-15', location: 'Mumbai', image: '/api/placeholder/300/200' },
-      { id: '2', title: 'Traditional Music Concert', date: '2024-03-22', location: 'Goa', image: '/api/placeholder/300/200' }
+      { id: '1', title: 'Konkani Cultural Festival', date: '2024-03-15', location: 'Mumbai', image: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=300&h=200&fit=crop' },
+      { id: '2', title: 'Traditional Music Concert', date: '2024-03-22', location: 'Goa', image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=200&fit=crop' }
     ],
     attendedEvents: [
       { id: '3', title: 'Dance Workshop Series', date: '2024-01-28', location: 'Bangalore', rating: 5 },

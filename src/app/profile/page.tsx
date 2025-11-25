@@ -69,7 +69,7 @@ export default function ProfilePage() {
         location: 'Mumbai, Maharashtra',
         role: 'artist',
         bio: 'Passionate Konkani classical vocalist with over 15 years of experience',
-        profileImage: '/api/placeholder/200/200',
+        profileImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face',
         createdAt: '2024-01-15T10:00:00Z',
         specialties: ['Classical Vocal', 'Konkani Folk', 'Devotional Songs'],
         priceRange: '₹15,000 - ₹25,000',
@@ -85,7 +85,7 @@ export default function ProfilePage() {
         location: 'Goa, India',
         role: 'organizer',
         bio: 'Dedicated to promoting Konkani culture through organizing memorable cultural events',
-        profileImage: '/api/placeholder/200/200',
+        profileImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face',
         createdAt: '2024-01-10T10:00:00Z',
         eventsOrganized: 45,
         eventsUpcoming: 8
@@ -99,7 +99,7 @@ export default function ProfilePage() {
         location: 'Bangalore, Karnataka',
         role: 'viewer',
         bio: 'Passionate about Konkani culture. Love attending cultural events and supporting local artists.',
-        profileImage: '/api/placeholder/200/200',
+        profileImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face',
         createdAt: '2024-01-12T10:00:00Z',
         eventsAttended: 12,
         eventsSaved: 8

@@ -85,10 +85,10 @@ export default async function EventDetailsPage({ params }: { params: Promise<{ i
     category: "Cultural Festival",
     tags: ["Konkani", "Traditional", "Music", "Dance", "Food", "Art"],
     images: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/800/400",
-      "/api/placeholder/800/400",
-      "/api/placeholder/800/400"
+      "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&h=400&fit=crop",
+      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=400&fit=crop",
+      "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=800&h=400&fit=crop",
+      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&h=400&fit=crop"
     ],
     organizer: {
       name: "Konkani Cultural Society",
@@ -101,19 +101,19 @@ export default async function EventDetailsPage({ params }: { params: Promise<{ i
         id: "1",
         name: "Priya Naik",
         role: "Classical Vocalist",
-        image: "/api/placeholder/100/100"
+        image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
       },
       {
         id: "2",
         name: "Rajesh Korgaonkar",
         role: "Tabla Master",
-        image: "/api/placeholder/100/100"
+        image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
       },
       {
         id: "3",
         name: "Sunita Pai",
         role: "Folk Dancer",
-        image: "/api/placeholder/100/100"
+        image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
       }
     ],
     schedule: [

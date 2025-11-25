@@ -7,9 +7,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 interface ReportButtonProps {
   eventId: string | number;
   eventTitle: string;
+  variant?: 'dark' | 'light';
 }
 
-export default function ReportButton({ eventId, eventTitle }: ReportButtonProps) {
+export default function ReportButton({ eventId, eventTitle, variant = 'dark' }: ReportButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [description, setDescription] = useState('');
@@ -70,11 +71,17 @@ export default function ReportButton({ eventId, eventTitle }: ReportButtonProps)
     }
   };
 
+  const baseButtonClasses = "inline-flex items-center justify-center space-x-2 p-2 rounded-full transition-colors";
+  const buttonClasses =
+    variant === 'dark'
+      ? `${baseButtonClasses} bg-white/20 text-white hover:bg-white/30 backdrop-blur-sm`
+      : `${baseButtonClasses} bg-gray-100 text-gray-700 hover:bg-gray-200`;
+
   return (
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center justify-center space-x-2 p-2 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-colors"
+        className={buttonClasses}
       >
         <Flag className="w-5 h-5" />
       </button>

@@ -1,19 +1,27 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import SimpleHeader from './SimpleHeader';
-import Footer from './Footer';
+import { cn } from '@/lib/utils';
+// import SimpleHeader from './SimpleHeader';
+// import Footer from './Footer';
+import { Header } from '@/components/ui/header-1';
+import FooterSection from '@/components/ui/footer';
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdminPage = pathname?.startsWith('/admin');
-  const hideHeaderRoutes = new Set(['/','/meow']);
-  const shouldShowHeader = !isAdminPage && !hideHeaderRoutes.has(pathname ?? '');
-  
+  const isHomePage = pathname === '/';
+  const shouldShowHeader = !isAdminPage;
+
   return (
     <>
-      {shouldShowHeader && <SimpleHeader />}
-      <main className={isAdminPage ? "min-h-screen" : "min-h-screen relative"}>
+      {shouldShowHeader && <Header variant={isHomePage ? 'overlay' : 'fixed'} />}
+      <main
+        className={cn(
+          isAdminPage ? 'min-h-screen' : 'min-h-screen relative',
+          shouldShowHeader && !isHomePage && 'pt-24',
+        )}
+      >
         {shouldShowHeader && (
           <>
             {/* Modern Duotone Background pattern */}
@@ -26,7 +34,8 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
         )}
         {children}
       </main>
-      {!isAdminPage && <Footer />}
+      {/* {!isAdminPage && <Footer />} */}
+      {!isAdminPage && <FooterSection />}
     </>
   );
 }

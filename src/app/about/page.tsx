@@ -24,19 +24,19 @@ export default function AboutPage() {
       name: 'Priya Naik',
       role: 'Founder & CEO',
       bio: 'Passionate about preserving Konkani culture through technology',
-      image: '/api/placeholder/300/300'
+      image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face'
     },
     {
       name: 'Rajesh Pai',
       role: 'CTO',
       bio: 'Tech enthusiast building bridges between tradition and innovation',
-      image: '/api/placeholder/300/300'
+      image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face'
     },
     {
       name: 'Sunita Kerkar',
       role: 'Cultural Director',
       bio: 'Expert in Konkani arts and cultural preservation',
-      image: '/api/placeholder/300/300'
+      image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face'
     }
   ];
 

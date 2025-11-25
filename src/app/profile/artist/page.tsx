@@ -67,11 +67,11 @@ export default function ArtistProfilePage() {
     languages: ['Konkani', 'Hindi', 'Marathi', 'English'],
     experience: '15+ years',
     bio: 'Priya Naik is a renowned Konkani classical vocalist with over 15 years of experience in traditional Konkani music. She specializes in classical ragas, folk songs, and devotional music.',
-    profileImage: '/api/placeholder/300/300',
-    coverImage: '/api/placeholder/1200/400',
+    profileImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face',
+    coverImage: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1200&h=400&fit=crop',
     portfolio: [
-      { type: 'video', url: '/api/placeholder/video1', title: 'Konkani Classical Performance' },
-      { type: 'image', url: '/api/placeholder/image1', title: 'Festival Performance' }
+      { type: 'video', url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=600&fit=crop', title: 'Konkani Classical Performance' },
+      { type: 'image', url: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&h=600&fit=crop', title: 'Festival Performance' }
     ],
     upcomingEvents: [
       { id: '1', title: 'Konkani Cultural Festival', date: '2024-03-15', location: 'Mumbai' },

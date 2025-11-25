@@ -103,17 +103,28 @@ html {
 }
 
 body {
-  background: 
-    linear-gradient(135deg, rgba(254, 234, 240, 0.7) 0%, rgba(240, 148, 16, 0.7) 100%),
-    url('/yvette-de-wit-NYrVisodQ2M-unsplash.jpg');
+  background: radial-gradient(circle at top, #111217 0%, #050505 55%, #030303 100%);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
   color: var(--foreground);
   line-height: 1.6;
+  font-family: var(--font-roboto), "Roboto", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-raleway), "Raleway", sans-serif;
+}
+
+nav, .font-nav, .nav-link {
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+}
+
+input, button, textarea, select {
+  font-family: inherit;
 }
 
 /* Modern Duotone Glass morphism utility classes */
@@ -168,21 +179,15 @@ body {
 }
 
 .gradient-hero {
-  background: linear-gradient(135deg, 
-    #eff6ff 0%, 
-    #dbeafe 20%, 
-    #bfdbfe 40%, 
-    #93c5fd 60%, 
-    #60a5fa 80%, 
-    #3b82f6 100%
-  );
+  background: radial-gradient(circle at 20% -10%, rgba(255, 255, 255, 0.07), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(255, 153, 0, 0.05), transparent 40%),
+    #050505;
 }
 
 /* Parallax Hero Background with Real Image and Duotone Overlay */
 .gradient-performance-hero {
-  background: 
-    linear-gradient(135deg, rgba(254, 234, 240, 0.7) 0%, rgba(240, 148, 16, 0.7) 100%),
-    url('/yvette-de-wit-NYrVisodQ2M-unsplash.jpg');
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 60%),
+    linear-gradient(135deg, #0b0c11 0%, #050505 100%);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -194,9 +199,7 @@ body {
   position: relative;
   min-height: 400vh;
   overflow: hidden;
-  background:
-    linear-gradient(135deg, rgba(254, 234, 240, 0.7) 0%, rgba(240, 148, 16, 0.7) 100%),
-    url('/yvette-de-wit-NYrVisodQ2M-unsplash.jpg');
+  background: linear-gradient(135deg, #0b0c11 0%, #050505 100%);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -388,6 +391,87 @@ body {
 .animate-scroll-right:hover {
   animation-play-state: paused;
 }
+
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideRightIn {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes testimonialIn {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-element {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(20px);
+  animation: fadeSlideIn 0.9s forwards;
+}
+
+.animate-slide-right {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateX(40px);
+  animation: slideRightIn 1s forwards;
+}
+
+.animate-testimonial {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(20px) scale(0.96);
+  animation: testimonialIn 0.9s forwards;
+}
+
+.animate-delay-100 { animation-delay: 0.1s; }
+.animate-delay-200 { animation-delay: 0.2s; }
+.animate-delay-300 { animation-delay: 0.3s; }
+.animate-delay-400 { animation-delay: 0.4s; }
+.animate-delay-500 { animation-delay: 0.5s; }
+.animate-delay-600 { animation-delay: 0.6s; }
+.animate-delay-700 { animation-delay: 0.7s; }
+.animate-delay-800 { animation-delay: 0.8s; }
+.animate-delay-900 { animation-delay: 0.9s; }
+.animate-delay-1000 { animation-delay: 1s; }
+.animate-delay-1200 { animation-delay: 1.2s; }
+.animate-delay-1400 { animation-delay: 1.4s; }
+
+.custom-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #a855f7;
+  border-radius: 4px;
+}
+
+header.header-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: transparent;
+  z-index: 50;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+}
+
+header.header-overlay.scrolled {
+  backdrop-filter: blur(12px);
+  background: rgba(0, 0, 0, 0.35);
+}
+
 
 /* Scrolling Portrait Cards Animation */
 @keyframes scroll-portraits-left {

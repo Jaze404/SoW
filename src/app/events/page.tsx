@@ -1,17 +1,9 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Calendar, 
-  MapPin, 
-  Users, 
-  Clock,
-  SlidersHorizontal
-} from 'lucide-react';
-import Link from 'next/link';
-import ReportButton from '@/components/ReportButton';
-import SearchBar from '@/components/SearchBar';
+import { useState, useEffect } from "react";
+import { ArrowRight, Calendar, Clock, MapPin, Users } from "lucide-react";
+import Link from "next/link";
+import ReportButton from "@/components/ReportButton";
 
 interface Event {
   id: number;
@@ -32,428 +24,414 @@ interface Event {
   isVerified: boolean;
 }
 
+const categoryClasses: Record<string, string> = {
+  festival: "bg-orange-100 text-orange-700",
+  concert: "bg-emerald-100 text-emerald-700",
+  workshop: "bg-indigo-100 text-indigo-700",
+  spiritual: "bg-purple-100 text-purple-700",
+  family: "bg-pink-100 text-pink-700",
+};
+
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filters, setFilters] = useState({
-    category: '',
-    location: '',
-    minPrice: '',
-    maxPrice: '',
-    dateFrom: '',
-    dateTo: ''
-  });
-  const [showFilters, setShowFilters] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filters, setFilters] = useState({ category: "all", location: "all", status: "all" });
 
-  // Mock data for demo
   useEffect(() => {
     const mockEvents: Event[] = [
       {
         id: 1,
-        title: 'Konkani Cultural Festival 2024',
-        description: 'A grand celebration of Konkani culture featuring traditional music, dance, and cuisine. Join us for an unforgettable evening of cultural performances and community bonding.',
-        date: '2024-03-15T18:00:00Z',
-        location: 'Mumbai, Maharashtra',
-        address: 'Bandra Kurla Complex, Mumbai',
+        title: "Konkani Cultural Festival 2024",
+        description:
+          "A grand celebration of Konkani culture featuring traditional music, dance, and cuisine. Join us for an unforgettable evening of cultural performances and community bonding.",
+        date: "2024-03-15T18:00:00Z",
+        location: "Mumbai, Maharashtra",
+        address: "Bandra Kurla Complex, Mumbai",
         maxAttendees: 500,
         currentAttendees: 350,
         price: 0,
-        category: 'festival',
-        status: 'upcoming',
+        category: "festival",
+        status: "upcoming",
         featuredArtists: [1, 2, 3],
-        tags: ['cultural', 'music', 'dance', 'community'],
-        images: ['/images/festival1.jpg', '/images/festival2.jpg'],
-        requirements: ['Traditional attire encouraged', 'All ages welcome'],
-        isVerified: true
+        tags: ["cultural", "music", "dance", "community"],
+        images: [
+          "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&h=400&fit=crop",
+          "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=400&fit=crop",
+        ],
+        requirements: ["Traditional attire encouraged", "All ages welcome"],
+        isVerified: true,
       },
       {
         id: 2,
-        title: 'Traditional Music Concert',
-        description: 'An intimate evening of traditional Konkani music featuring renowned artists from Goa and Karnataka. Experience the soulful melodies of our cultural heritage.',
-        date: '2024-03-22T19:30:00Z',
-        location: 'Goa, India',
-        address: 'Kala Academy, Panaji',
+        title: "Traditional Music Concert",
+        description:
+          "An intimate evening of traditional Konkani music featuring renowned artists from Goa and Karnataka. Experience the soulful melodies of our cultural heritage.",
+        date: "2024-03-22T19:30:00Z",
+        location: "Goa, India",
+        address: "Kala Academy, Panaji",
         maxAttendees: 200,
         currentAttendees: 120,
         price: 500,
-        category: 'concert',
-        status: 'upcoming',
+        category: "concert",
+        status: "upcoming",
         featuredArtists: [1, 2],
-        tags: ['music', 'traditional', 'concert'],
-        images: ['/images/concert1.jpg'],
-        requirements: ['Advance booking required'],
-        isVerified: true
+        tags: ["music", "traditional", "concert"],
+        images: ["https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=400&fit=crop"],
+        requirements: ["Advance booking required"],
+        isVerified: true,
       },
       {
         id: 3,
-        title: 'Dance Workshop Series',
-        description: 'Learn traditional Konkani dance forms from expert instructors. Perfect for beginners and intermediate dancers. Includes costume and music.',
-        date: '2024-03-28T10:00:00Z',
-        location: 'Bangalore, Karnataka',
-        address: 'Cultural Center, Koramangala',
+        title: "Dance Workshop Series",
+        description:
+          "Learn traditional Konkani dance forms from expert instructors. Perfect for beginners and intermediate dancers. Includes costume and music.",
+        date: "2024-03-28T10:00:00Z",
+        location: "Bangalore, Karnataka",
+        address: "Cultural Center, Koramangala",
         maxAttendees: 150,
         currentAttendees: 85,
         price: 1200,
-        category: 'workshop',
-        status: 'upcoming',
+        category: "workshop",
+        status: "upcoming",
         featuredArtists: [3],
-        tags: ['dance', 'workshop', 'learning'],
-        images: ['/images/workshop1.jpg'],
-        requirements: ['Comfortable clothing', 'Water bottle'],
-        isVerified: true
+        tags: ["dance", "workshop", "learning"],
+        images: ["https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=800&h=400&fit=crop"],
+        requirements: ["Comfortable clothing", "Water bottle"],
+        isVerified: true,
       },
       {
         id: 4,
-        title: 'Devotional Music Evening',
-        description: 'A spiritual evening of Konkani devotional songs and bhajans. Join us for prayers, music, and community fellowship.',
-        date: '2024-04-05T18:30:00Z',
-        location: 'Mangalore, Karnataka',
-        address: 'Shri Venkataramana Temple, Car Street',
+        title: "Devotional Music Evening",
+        description:
+          "A spiritual evening of Konkani devotional songs and bhajans. Join us for prayers, music, and community fellowship.",
+        date: "2024-04-05T18:30:00Z",
+        location: "Mangalore, Karnataka",
+        address: "Shri Venkataramana Temple, Car Street",
         maxAttendees: 300,
         currentAttendees: 180,
         price: 0,
-        category: 'spiritual',
-        status: 'upcoming',
+        category: "spiritual",
+        status: "upcoming",
         featuredArtists: [1, 5],
-        tags: ['devotional', 'spiritual', 'community'],
-        images: ['/images/devotional1.jpg'],
-        requirements: ['Traditional attire', 'All ages welcome'],
-        isVerified: true
+        tags: ["devotional", "spiritual", "community"],
+        images: ["https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&h=400&fit=crop"],
+        requirements: ["Traditional attire", "All ages welcome"],
+        isVerified: true,
       },
       {
         id: 5,
-        title: 'Fusion Music Night',
-        description: 'Experience the perfect blend of traditional Konkani music with contemporary sounds. Featuring talented musicians and innovative arrangements.',
-        date: '2024-04-12T20:00:00Z',
-        location: 'Pune, Maharashtra',
-        address: 'Bal Gandharva Rangmandir',
+        title: "Fusion Music Night",
+        description:
+          "Experience the perfect blend of traditional Konkani music with contemporary sounds. Featuring talented musicians and innovative arrangements.",
+        date: "2024-04-12T20:00:00Z",
+        location: "Pune, Maharashtra",
+        address: "Bal Gandharva Rangmandir",
         maxAttendees: 400,
         currentAttendees: 250,
         price: 800,
-        category: 'concert',
-        status: 'upcoming',
+        category: "concert",
+        status: "upcoming",
         featuredArtists: [4, 6],
-        tags: ['fusion', 'contemporary', 'music'],
-        images: ['/images/fusion1.jpg'],
-        requirements: ['Advance booking required'],
-        isVerified: true
+        tags: ["fusion", "contemporary", "music"],
+        images: ["https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&h=400&fit=crop"],
+        requirements: ["Advance booking required"],
+        isVerified: true,
       },
       {
         id: 6,
-        title: 'Children\'s Cultural Program',
-        description: 'A fun-filled day of Konkani cultural activities for children. Includes storytelling, music, dance, and traditional games.',
-        date: '2024-04-20T10:00:00Z',
-        location: 'Goa, India',
-        address: 'Children\'s Cultural Center, Panaji',
+        title: "Children's Cultural Program",
+        description:
+          "A fun-filled day of Konkani cultural activities for children. Includes storytelling, music, dance, and traditional games.",
+        date: "2024-04-20T10:00:00Z",
+        location: "Goa, India",
+        address: "Children's Cultural Center, Panaji",
         maxAttendees: 100,
         currentAttendees: 45,
         price: 300,
-        category: 'family',
-        status: 'upcoming',
+        category: "family",
+        status: "upcoming",
         featuredArtists: [3],
-        tags: ['children', 'family', 'educational'],
-        images: ['/images/children1.jpg'],
-        requirements: ['Children 5-12 years', 'Parental supervision required'],
-        isVerified: true
-      }
+        tags: ["children", "family", "educational"],
+        images: ["https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=800&h=400&fit=crop"],
+        requirements: ["Children 5-12 years", "Parental supervision required"],
+        isVerified: true,
+      },
     ];
 
     setTimeout(() => {
       setEvents(mockEvents);
       setLoading(false);
-    }, 1000);
+    }, 500);
   }, []);
 
-  const filteredEvents = events.filter(event => {
-    const matchesSearch = event.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         event.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         event.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
-    
-    const matchesCategory = !filters.category || event.category === filters.category;
-    const matchesLocation = !filters.location || event.location.toLowerCase().includes(filters.location.toLowerCase());
-    const matchesMinPrice = !filters.minPrice || event.price >= parseInt(filters.minPrice);
-    const matchesMaxPrice = !filters.maxPrice || event.price <= parseInt(filters.maxPrice);
-    const matchesDateFrom = !filters.dateFrom || new Date(event.date) >= new Date(filters.dateFrom);
-    const matchesDateTo = !filters.dateTo || new Date(event.date) <= new Date(filters.dateTo);
+  const categoryOptions = ["all", ...Array.from(new Set(events.map((event) => event.category)))];
+  const locationOptions = ["all", ...Array.from(new Set(events.map((event) => event.location)))];
+  const statusOptions = ["all", ...Array.from(new Set(events.map((event) => event.status)))];
 
-    return matchesSearch && matchesCategory && matchesLocation && matchesMinPrice && matchesMaxPrice && matchesDateFrom && matchesDateTo;
+  const filteredEvents = events.filter((event) => {
+    const matchesSearch =
+      event.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      event.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      event.tags.some((tag) => tag.toLowerCase().includes(searchTerm.toLowerCase()));
+
+    const matchesCategory = filters.category === "all" || event.category === filters.category;
+    const matchesLocation = filters.location === "all" || event.location === filters.location;
+    const matchesStatus = filters.status === "all" || event.status === filters.status;
+
+    return matchesSearch && matchesCategory && matchesLocation && matchesStatus;
   });
 
-  const categories = [...new Set(events.map(event => event.category))];
-  const locations = [...new Set(events.map(event => event.location))];
+  const stats = [
+    { label: "Events live", value: filteredEvents.length },
+    { label: "Cities", value: new Set(events.map((event) => event.location)).size },
+    { label: "Categories", value: new Set(events.map((event) => event.category)).size },
+    { label: "Verified", value: events.filter((event) => event.isVerified).length },
+  ];
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZone: 'UTC'
+    return date.toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "UTC",
     });
   };
 
-  const getCategoryColor = (category: string) => {
-    const colors: { [key: string]: string } = {
-      festival: 'bg-konkani-coral-100 text-konkani-coral-700',
-      concert: 'bg-konkani-gold-100 text-konkani-gold-700',
-      workshop: 'bg-konkani-warm-100 text-konkani-warm-700',
-      spiritual: 'bg-purple-100 text-purple-700',
-      family: 'bg-green-100 text-green-700'
-    };
-    return colors[category] || 'bg-neutral-100 text-neutral-700';
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-neutral-50 to-konkani-warm-50 pt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-4xl md:text-6xl font-bold text-neutral-900 mb-4">
-            Upcoming
-            <span className="block gradient-konkani bg-clip-text text-transparent">
-              Cultural Events
-            </span>
-          </h1>
-          <p className="text-xl text-neutral-600 max-w-3xl mx-auto hero-text">
-            Join our vibrant community at these exciting Konkani cultural gatherings and celebrations
-          </p>
-        </motion.div>
-
-        {/* Search and Filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-8"
-        >
-          <div className="mb-6">
-            <SearchBar 
-              placeholder="Search events, locations, or categories..." 
-              onSearch={(query) => setSearchTerm(query)}
-              defaultQuery={searchTerm}
-            />
-          </div>
-          <div className="bg-white rounded-2xl shadow-konkani p-6">
-            <div className="flex flex-col lg:flex-row gap-4">
-              {/* Filter Toggle */}
-              <button
-                onClick={() => setShowFilters(!showFilters)}
-                className="px-6 py-3 bg-konkani-coral-500 text-white rounded-xl hover:bg-konkani-coral-600 transition-colors duration-200 flex items-center space-x-2"
-              >
-                <SlidersHorizontal className="w-5 h-5" />
-                <span>Filters</span>
-              </button>
-            </div>
-
-            {/* Advanced Filters */}
-            {showFilters && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3 }}
-                className="mt-6 pt-6 border-t border-neutral-200"
-              >
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-neutral-700 mb-2">Category</label>
-                    <select
-                      value={filters.category}
-                      onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-                      className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-konkani-coral-500"
-                    >
-                      <option value="">All Categories</option>
-                      {categories.map(category => (
-                        <option key={category} value={category}>{category.charAt(0).toUpperCase() + category.slice(1)}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-neutral-700 mb-2">Location</label>
-                    <select
-                      value={filters.location}
-                      onChange={(e) => setFilters({ ...filters, location: e.target.value })}
-                      className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-konkani-coral-500"
-                    >
-                      <option value="">All Locations</option>
-                      {locations.map(location => (
-                        <option key={location} value={location}>{location}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-neutral-700 mb-2">Min Price (₹)</label>
+    <div className="bg-[#050505] text-white min-h-screen">
+      <section className="relative overflow-hidden border-b border-white/10">
+        <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+          <div>
+            <p className="text-xs uppercase tracking-[0.4em] text-white/50 mb-6">Event pipeline</p>
+            <h1 className="text-4xl md:text-6xl font-light leading-tight">
+              Program the perfect Konkani night, without the guesswork.
+            </h1>
+            <div className="mt-12 space-y-6">
+              <div>
+                <p className="text-xs uppercase tracking-[0.35em] text-white/50 mb-3">Search schedule</p>
+                <div className="bg-white/5 border border-white/10 rounded-3xl p-6 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+                  <div className="flex items-center gap-4">
                     <input
-                      type="number"
-                      placeholder="0"
-                      value={filters.minPrice}
-                      onChange={(e) => setFilters({ ...filters, minPrice: e.target.value })}
-                      className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-konkani-coral-500"
+                      type="text"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      placeholder="Search events, cities, or themes"
+                      className="flex-1 bg-transparent text-3xl md:text-4xl font-light placeholder-white/40 border-none outline-none"
                     />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-neutral-700 mb-2">Max Price (₹)</label>
-                    <input
-                      type="number"
-                      placeholder="No limit"
-                      value={filters.maxPrice}
-                      onChange={(e) => setFilters({ ...filters, maxPrice: e.target.value })}
-                      className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-konkani-coral-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-neutral-700 mb-2">From Date</label>
-                    <input
-                      type="date"
-                      value={filters.dateFrom}
-                      onChange={(e) => setFilters({ ...filters, dateFrom: e.target.value })}
-                      className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-konkani-coral-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-neutral-700 mb-2">To Date</label>
-                    <input
-                      type="date"
-                      value={filters.dateTo}
-                      onChange={(e) => setFilters({ ...filters, dateTo: e.target.value })}
-                      className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-konkani-coral-500"
-                    />
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </div>
-        </motion.div>
-
-        {/* Results Count */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mb-6"
-        >
-          <p className="text-neutral-600">
-            Showing {filteredEvents.length} of {events.length} events
-          </p>
-        </motion.div>
-
-        {/* Events Grid */}
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[...Array(6)].map((_, index) => (
-              <div key={index} className="bg-white rounded-2xl shadow-konkani p-6 animate-pulse">
-                <div className="h-48 bg-neutral-200 rounded-xl mb-4"></div>
-                <div className="h-4 bg-neutral-200 rounded mb-2"></div>
-                <div className="h-4 bg-neutral-200 rounded w-3/4 mb-4"></div>
-                <div className="h-8 bg-neutral-200 rounded"></div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredEvents.map((event, index) => (
-              <motion.div
-                key={event.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group bg-white rounded-2xl shadow-konkani hover:shadow-konkani-lg transition-all duration-300 overflow-hidden"
-              >
-                <div className="relative h-48 bg-gradient-to-br from-konkani-coral-100 to-konkani-gold-100">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <Calendar className="w-16 h-16 text-konkani-coral-400" />
-                  </div>
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-semibold text-konkani-coral-600">
-                    {event.price === 0 ? 'Free' : `₹${event.price}`}
-                  </div>
-                  <div className="absolute top-4 left-4">
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${getCategoryColor(event.category)}`}>
-                      {event.category.charAt(0).toUpperCase() + event.category.slice(1)}
+                    <span className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
+                      <ArrowRight className="w-5 h-5" />
                     </span>
                   </div>
+                  <p className="mt-3 text-sm text-white/60">Live filtering updates instantly.</p>
                 </div>
-                
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-neutral-900 mb-3 group-hover:text-konkani-coral-600 transition-colors line-clamp-2">
-                    {event.title}
-                  </h3>
-                  
-                  <p className="text-neutral-600 text-sm mb-4 line-clamp-3">{event.description}</p>
-                  
-                  <div className="space-y-2 mb-4">
-                    <div className="flex items-center space-x-2 text-neutral-600">
-                      <Clock className="w-4 h-4" />
-                      <span className="text-sm">{formatDate(event.date)}</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-neutral-600">
-                      <MapPin className="w-4 h-4" />
-                      <span className="text-sm">{event.location}</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-neutral-600">
-                      <Users className="w-4 h-4" />
-                      <span className="text-sm">{event.currentAttendees}/{event.maxAttendees} attendees</span>
-                    </div>
-                  </div>
-                  
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {event.tags.slice(0, 3).map((tag, idx) => (
-                      <span key={idx} className="px-2 py-1 bg-konkani-coral-100 text-konkani-coral-700 text-xs rounded-full">
-                        {tag}
-                      </span>
-                    ))}
-                    {event.tags.length > 3 && (
-                      <span className="px-2 py-1 bg-neutral-100 text-neutral-600 text-xs rounded-full">
-                        +{event.tags.length - 3} more
-                      </span>
-                    )}
-                  </div>
-                  
-                  <div className="flex space-x-2">
-                    <Link
-                      href="/event-details"
-                      className="flex-1 text-center py-3 bg-konkani-coral-500 text-white rounded-lg hover:bg-konkani-coral-600 transition-colors duration-200 font-medium"
-                    >
-                      Learn More
-                    </Link>
-                    <div className="flex items-center">
-                      <ReportButton eventId={event.id} eventTitle={event.title} />
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+              </div>
+            </div>
           </div>
-        )}
 
-        {/* No Results */}
-        {!loading && filteredEvents.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="text-center py-12"
-          >
-            <Calendar className="w-16 h-16 text-neutral-400 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-neutral-600 mb-2">No events found</h3>
-            <p className="text-neutral-500">Try adjusting your search criteria or filters</p>
-          </motion.div>
-        )}
-      </div>
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p className="text-xs uppercase tracking-[0.3em] text-white/50 mb-2">Category</p>
+                <select
+                  value={filters.category}
+                  onChange={(e) => setFilters({ ...filters, category: e.target.value })}
+                  className="w-full bg-transparent text-lg font-medium text-white border border-white/15 rounded-xl px-3 py-2 focus:outline-none focus:border-white"
+                >
+                  {categoryOptions.map((option) => (
+                    <option key={option} value={option} className="text-gray-900">
+                      {option === "all" ? "All categories" : option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p className="text-xs uppercase tracking-[0.3em] text-white/50 mb-2">Location</p>
+                <select
+                  value={filters.location}
+                  onChange={(e) => setFilters({ ...filters, location: e.target.value })}
+                  className="w-full bg-transparent text-lg font-medium text-white border border-white/15 rounded-xl px-3 py-2 focus:outline-none focus:border-white"
+                >
+                  {locationOptions.map((option) => (
+                    <option key={option} value={option} className="text-gray-900">
+                      {option === "all" ? "All locations" : option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p className="text-xs uppercase tracking-[0.3em] text-white/50 mb-2">Status</p>
+                <select
+                  value={filters.status}
+                  onChange={(e) => setFilters({ ...filters, status: e.target.value })}
+                  className="w-full bg-transparent text-lg font-medium text-white border border-white/15 rounded-xl px-3 py-2 focus:outline-none focus:border-white"
+                >
+                  {statusOptions.map((option) => (
+                    <option key={option} value={option} className="text-gray-900">
+                      {option === "all" ? "All statuses" : option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {stats.map((stat) => (
+                <div key={stat.label} className="border border-white/10 rounded-2xl p-4">
+                  <p className="text-xs uppercase tracking-[0.3em] text-white/50">{stat.label}</p>
+                  <p className="text-3xl font-light mt-3">{stat.value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 bg-white text-gray-900 rounded-t-[32px] -mt-10 shadow-[0_-40px_120px_rgba(0,0,0,0.55)]">
+        <div className="max-w-6xl mx-auto px-4 py-16 space-y-10">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-xs uppercase tracking-[0.4em] text-gray-400">Lineup</p>
+              <h2 className="text-3xl font-semibold mt-2">{filteredEvents.length} curated events</h2>
+            </div>
+            <p className="text-sm text-gray-500">
+              Verified events float to the top. Book or submit directly from each card.
+            </p>
+          </div>
+
+          {loading ? (
+            <div className="space-y-4">
+              {[...Array(4)].map((_, index) => (
+                <div
+                  key={index}
+                  className="border border-gray-100 rounded-[28px] p-8 animate-pulse bg-gray-50"
+                >
+                  <div className="h-6 bg-gray-200 rounded w-1/3 mb-4" />
+                  <div className="h-4 bg-gray-200 rounded w-1/2 mb-2" />
+                  <div className="h-4 bg-gray-200 rounded w-2/3" />
+                </div>
+              ))}
+            </div>
+          ) : filteredEvents.length === 0 ? (
+            <div className="text-center py-20 border border-dashed border-gray-300 rounded-3xl">
+              <div className="w-16 h-16 rounded-full bg-gray-100 mx-auto mb-6 flex items-center justify-center">
+                <Calendar className="w-6 h-6 text-gray-500" />
+              </div>
+              <h3 className="text-2xl font-semibold mb-3">No events meet those filters</h3>
+              <p className="text-gray-600">Adjust the filters to explore more of the calendar.</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {filteredEvents.map((event) => (
+                <div
+                  key={event.id}
+                  className="bg-white border border-gray-200 rounded-[32px] px-6 py-6 md:px-8 md:py-8 flex flex-col gap-6"
+                >
+                  <div className="flex flex-col gap-4 md:flex-row md:justify-between">
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span
+                          className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                            categoryClasses[event.category] || "bg-gray-100 text-gray-700"
+                          }`}
+                        >
+                          {event.category}
+                        </span>
+                        <span className="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
+                          {event.status}
+                        </span>
+                        {event.isVerified && (
+                          <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
+                            Verified
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-2xl font-semibold text-gray-900">{event.title}</h3>
+                      <p className="text-gray-600 text-sm max-w-3xl">{event.description}</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-600">
+                        <span className="flex items-center gap-2">
+                          <Calendar className="w-4 h-4" />
+                          {formatDate(event.date)}
+                        </span>
+                        <span className="flex items-center gap-2">
+                          <MapPin className="w-4 h-4" />
+                          {event.location}
+                        </span>
+                        <span className="flex items-center gap-2">
+                          <Users className="w-4 h-4" />
+                          {event.currentAttendees}/{event.maxAttendees} attendees
+                        </span>
+                        <span className="flex items-center gap-2">
+                          <Clock className="w-4 h-4" />
+                          {event.address}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {event.tags.slice(0, 4).map((tag) => (
+                          <span
+                            key={`${event.id}-${tag}`}
+                            className="px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-medium"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                        {event.tags.length > 4 && (
+                          <span className="px-3 py-1 rounded-full bg-gray-50 text-gray-500 text-xs">
+                            +{event.tags.length - 4} more
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-4 items-start md:items-end">
+                      <div className="text-right">
+                        <p className="text-3xl font-semibold text-gray-900">
+                          {event.price === 0 ? "Free" : `₹${event.price}`}
+                        </p>
+                        <p className="text-sm text-gray-500">Per entry • {event.status}</p>
+                      </div>
+                      <div className="flex flex-col md:flex-row gap-3">
+                        <Link
+                          href="/event-details"
+                          className="px-6 py-3 rounded-full bg-gray-900 text-white font-semibold text-center hover:bg-gray-800"
+                        >
+                          View details
+                        </Link>
+                        <ReportButton eventId={event.id} eventTitle={event.title} variant="light" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="bg-[#050505] py-20">
+        <div className="max-w-4xl mx-auto px-4 text-center space-y-6">
+          <h2 className="text-3xl md:text-4xl font-light">Hosting something for the Konkani community?</h2>
+          <p className="text-white/70 text-lg">
+            Submit your event in minutes and let artists, organizers, and fans discover it instantly.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/submit-event"
+              className="px-6 py-3 rounded-full bg-white text-gray-900 font-semibold hover:bg-gray-100"
+            >
+              Submit an event
+            </Link>
+            <Link
+              href="/contact"
+              className="px-6 py-3 rounded-full border border-white text-white font-semibold hover:bg-white/5"
+            >
+              Talk to our team
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
-
