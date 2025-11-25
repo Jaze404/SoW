@@ -5,6 +5,7 @@ import { GlobalReachSection } from "@/components/home/GlobalReachSection";
 import { MetricsSection } from "@/components/home/MetricsSection";
 import { TestimonialsSection } from "@/components/ui/testimonials-with-marquee";
 import { HeroGeometric } from "@/components/ui/shape-landing-hero";
+import { HeroEffectLayer } from "@/components/ui/hero-effect-layer";
 
 const testimonials = [
   {
@@ -35,22 +36,29 @@ const testimonials = [
 
 export default function Home() {
   return (
-    <>
-      <HeroGeometric
-        badge="Konkani Cultural Platform"
-        title1="Konkanishow.com"
-        title2="Digitizing Every Konkani Show"
-      />
-      <MetricsSection />
-      <ArtistsSection />
-      <EventsSection />
-      <GlobalReachSection />
-      <TestimonialsSection
-        title="COMMUNITY VOICE"
-        description="Built with cultural leaders across Goa, Gulf, and beyond."
-        testimonials={testimonials}
-      />
-      <CTASection />
-    </>
+    <div className="relative overflow-hidden">
+      <HeroEffectLayer />
+      <section className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-32 pb-12 sm:px-6 sm:pt-36 lg:px-8">
+        <div className="rounded-[36px] border border-white/15 bg-black/40 px-4 py-10 shadow-[0_50px_140px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:px-10 sm:py-14">
+          <HeroGeometric
+            badge="Konkani Cultural Platform"
+            title1="Konkanishow.com"
+            title2="Digitizing Every Konkani Show"
+          />
+        </div>
+      </section>
+      <div className="relative z-10">
+        <MetricsSection />
+        <ArtistsSection />
+        <EventsSection />
+        <GlobalReachSection />
+        <TestimonialsSection
+          title="COMMUNITY VOICE"
+          description="Built with cultural leaders across Goa, Gulf, and beyond."
+          testimonials={testimonials}
+        />
+        <CTASection />
+      </div>
+    </div>
   );
 }
