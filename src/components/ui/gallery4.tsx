@@ -86,7 +86,7 @@ const Gallery4 = ({
 
   return (
     <section className="py-32">
-      <div className="container mx-auto">
+      <div className="container mx-0 px-4">
         <div className="mb-8 flex items-end justify-between md:mb-14 lg:mb-16">
           <div className="flex flex-col gap-4">
             <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">{title}</h2>
@@ -126,7 +126,7 @@ const Gallery4 = ({
             },
           }}
         >
-          <CarouselContent className="ml-0 2xl:ml-[max(8rem,calc(50vw-700px))] 2xl:mr-[max(0rem,calc(50vw-700px))]">
+          <CarouselContent className="ml-0">
             {items.map((item) => (
               <CarouselItem key={item.id} className="max-w-[320px] pl-[20px] lg:max-w-[360px]">
                 <a href={item.href} className="group rounded-xl">
@@ -151,7 +151,7 @@ const Gallery4 = ({
           </CarouselContent>
         </Carousel>
 
-        <div className="mt-8 flex justify-center gap-2">
+        <div className="mt-8 flex justify-start gap-2 px-4">
           {items.map((_, index) => (
             <button
               key={`dot-${index}`}
@@ -169,4 +169,6 @@ const Gallery4 = ({
 };
 
 export { Gallery4 };
+
+
 

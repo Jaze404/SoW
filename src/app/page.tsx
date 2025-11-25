@@ -1,3 +1,5 @@
+"use client";
+
 import { ArtistsSection } from "@/components/home/ArtistsSection";
 import { EventsSection } from "@/components/home/EventsSection";
 import { CTASection } from "@/components/home/CTASection";
@@ -6,55 +8,82 @@ import { MetricsSection } from "@/components/home/MetricsSection";
 import { TestimonialsSection } from "@/components/ui/testimonials-with-marquee";
 import { HeroGeometric } from "@/components/ui/shape-landing-hero";
 import { HeroEffectLayer } from "@/components/ui/hero-effect-layer";
+import LiquidEtherHero from '@/components/LiquidEtherHero.tsx'
 
 const testimonials = [
   {
     author: {
-      name: "Rhea D'Souza",
-      handle: "Founder, Karavali Collective",
-      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face"
+      name: "Priya Naik",
+      handle: "@priyanaik",
+      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",
     },
-    text: "We can finally archive Goa's theatre calendar and DJ circuit in one place. Konkanishow's moderation makes sponsors take us seriously.",
+    text: "The platform helped me connect with amazing event organizers. I've performed at 15+ events this year!",
   },
   {
     author: {
-      name: "Melroy Fernandes",
-      handle: "Program Director, Gulf Konkani Forum",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face"
+      name: "Rajesh Korgaonkar",
+      handle: "@rajeshkorgaonkar",
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
     },
-    text: "The submission flow covers OTP, LoA uploads, and venue proofs so my team doesn't chase paperwork on WhatsApp anymore.",
+    text: "As a traditional musician, finding the right audience was challenging. This platform changed everything.",
   },
   {
     author: {
-      name: "Anusha Pai",
-      handle: "Creative Producer, Nachom-ia Kumpasar Tour",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face"
+      name: "Sunita Pai",
+      handle: "@sunitapai",
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
     },
-    text: "Admins watermark our posters, auto-expire events, and notify us about reports. It's the first platform that treats Konkani shows like a real industry.",
+    text: "The community here is so supportive. I've learned so much from other artists and organizers.",
+  },
+  {
+    author: {
+      name: "Vikram Shenoy",
+      handle: "@vikramshenoy",
+      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
+    },
+    text: "Organizing Konkani events has never been easier. The platform handles everything from artist discovery to ticket sales.",
+  },
+  {
+    author: {
+      name: "Meera Kamath",
+      handle: "@meerakamath",
+      avatar: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=150&h=150&fit=crop&crop=face",
+    },
+    text: "I love how this platform celebrates our culture while making it accessible to the next generation.",
+  },
+  {
+    author: {
+      name: "Anil Prabhu",
+      handle: "@anilprabhu",
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+    },
+    text: "The verification process ensures quality, and the community is genuinely passionate about preserving Konkani heritage.",
   },
 ];
 
 export default function Home() {
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative min-h-screen w-full overflow-hidden bg-[#030303]">
       <HeroEffectLayer />
       <HeroGeometric
         badge="Konkani Cultural Platform"
         title1="Konkanishow.com"
         title2="Digitizing Every Konkani Show"
       />
-      <div className="relative z-10">
-        <MetricsSection />
-        <ArtistsSection />
-        <EventsSection />
-        <GlobalReachSection />
-        <TestimonialsSection
-          title="COMMUNITY VOICE"
-          description="Built with cultural leaders across Goa, Gulf, and beyond."
-          testimonials={testimonials}
-        />
-        <CTASection />
-      </div>
+      <MetricsSection />
+      <ArtistsSection />
+      <EventsSection />
+      <LiquidEtherHero />
+      <GlobalReachSection />
+      <TestimonialsSection
+        title="Built with cultural leaders across Goa, Gulf, and beyond."
+        description=""
+        testimonials={testimonials}
+      />
+      <CTASection />
     </div>
   );
 }
+
+      
+ 

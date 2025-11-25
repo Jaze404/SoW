@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "sow-konkani",
     "public": "out",
     "ignore": [
       "firebase.json",
